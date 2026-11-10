@@ -75,6 +75,7 @@ Map.addLayer(dataset, elevationVis, 'Elevation');
 var protected_areas = ee.FeatureCollection("WCMC/WDPA/current/polygons")
 Map.addLayer(protected_areas)
 Map.addLayer(protected_areas, {color: 'darkgreen'}, 'Protected Areas')
+//importing data//
 
 
 
