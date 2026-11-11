@@ -10,11 +10,17 @@ var srtm = ee.Image("CGIAR/SRTM90_V4")
 //Map.addLayer(srtm_fixed,{min:0, max:2500, palette: ['black',"#ff9407", 'yellow', 'white', 'black']}, 'fixed strm'); 
 //takes number in the pixel and adds 10m
 //dsitriubtion of snowline
-var snow_line = srtm.gt(1800).selfMask()
-var tree_line = srtm.gt(1015).selfMask()
-Map.addLayer(tree_line, {palette: ['black', 'green']}, 'snow threshold')
-Map.addLayer(snow_line, {palette:['black', 'pink']}, 'snow threshold')
+//var snow_line = srtm.gt(1800).selfMask()
+//var tree_line = srtm.gt(1015).selfMask()
+//Map.addLayer(tree_line, {palette: ['black', 'green']}, 'snow threshold')
+//Map.addLayer(snow_line, {palette:['black', 'pink']}, 'snow threshold')
 //Calculate slope
-var slope = ee.Terrain.slope(srtm)
-Map.addLayer(slope, {palette: ['black', 'white']}, 'slope')
+//var slope = ee.Terrain.slope(srtm)
+//Map.addLayer(slope, {palette: ['black', 'white']}, 'slope')
+
+//3.6
+// Find Taranaki NP
+
+var taranaki = protected_areas.filter(ee.Filter.eq('NAME', 'Egmont National Park'));
+Map.addLayer(taranaki, {color: 'orange'}, 'Mt Taranaki')
 
