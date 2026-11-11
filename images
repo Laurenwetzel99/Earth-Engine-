@@ -45,4 +45,3 @@ var max_elev = srtm.reduceRegion({
 })
 print ('max elev', max_elev)
 
-
