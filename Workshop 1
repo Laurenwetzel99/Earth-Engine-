@@ -89,9 +89,24 @@ print('First PA:', first_pa)
 var national_parks = protected_areas.filter(ee.Filter.eq('IUCN_CAT','II'));
 print ('National parks size:', national_parks.size());
 Map.addLayer(national_parks, {color:'lime'}, 'national parks');
+//Spatial Filter 
+var countries = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017")
+print ('countries' ,countries)//print it
+Map.addLayer(countries) //add it
+var nz = countries.filter(ee.Filter.eq('country_co' , 'NZ'))//filter to NZ
+Map.addLayer(nz, {color: 'white'},'nz') //add to map
 
-
-
+//Filter PAs to NZ biundary 
+var nz_pas = protected_areas.filter(ee.Filter.bounds (nz));
+print('No.pas in NZ:', nz_pas.size()) // answer: 10130PA in NZ
+Map.addLayer(nz_pas, {color: '#a12a88'}, 'NZ PAs')
+//How many National parks (e.g. Paluma) are in NZ?
+national_parks
+var nz_nps = national_parks.filter(ee.Filter.bounds (nz));
+print('No.NPs in NZ:', nz_nps.size())
+Map.addLayer(nz_nps,{color: '#a12a88'}, 'NZ National Parks')
+//reuse code! 
+//can do it easier like below 
 
 
 
