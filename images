@@ -20,7 +20,8 @@ var srtm = ee.Image("CGIAR/SRTM90_V4")
 
 //3.6
 // Find Taranaki NP
-
+var nz_pas = protected_areas.filter(ee.Filter.bounds (nz));
+print('No.pas in NZ:', nz_pas.size())
 var taranaki = protected_areas.filter(ee.Filter.eq('NAME', 'Egmont National Park'));
 Map.addLayer(taranaki, {color: 'orange'}, 'Mt Taranaki')
 
