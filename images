@@ -23,4 +23,12 @@ var srtm = ee.Image("CGIAR/SRTM90_V4")
 var protected_areas = ee.FeatureCollection('WCMC/WDPA/current/polygons');
 var taranaki = protected_areas.filter(ee.Filter.eq('NAME', 'Egmont National Park'));
 Map.addLayer(taranaki, {color: 'orange'}, 'Mt Taranaki')
+//Apply a spatial reducer to estimate mean slope
+var slopeoutput = slope.reduceRegion({
+  reducer: ee.Reducer.mean(), // we compute the mean of all slope pixel values in the national park
+  geometry: taranaki,
+  scale:90 // pixel size in metres - get this from the metadata (ie. search for it)
+})
+print ('slopeOutput', slopeOutput)
+
 
