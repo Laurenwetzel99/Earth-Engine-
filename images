@@ -14,5 +14,7 @@ var snow_line = srtm.gt(1800).selfMask()
 var tree_line = srtm.gt(1015).selfMask()
 Map.addLayer(tree_line, {palette: ['black', 'green']}, 'snow threshold')
 Map.addLayer(snow_line, {palette:['black', 'pink']}, 'snow threshold')
-
+//Calculate slope
+var slope = ee.Terrain.slope(srtm)
+Map.addLayer(slope, {palette: ['black', 'white']}, 'slope')
 
