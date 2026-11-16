@@ -35,7 +35,9 @@ var nl_2000 = ee.Image ('NOAA/DMSP-OLS/NIGHTTIME_LIGHTS/F142000').select(['avg_v
 var nl_2013 = ee.Image ('NOAA/DMSP-OLS/NIGHTTIME_LIGHTS/F182013').select(['avg_vis'], ['nightlight'])
 print ('nightlight 2000 processed', nl_2000)
 
-Map.addLayer(nl_2000, nighttimeLightsVis, 'Nighttime Lights 2000');
+var nighttimeLightsVis = {min 3, max 60}
+
+Map.addLayer(nl_2000, nighttimeLightsVis 'Nighttime Lights 2000');
 Map.addLayer(nl_2013, nighttimeLightsVis, 'Nighttime Lights 2013');
 
 
