@@ -35,10 +35,17 @@ var nl_2000 = ee.Image ('NOAA/DMSP-OLS/NIGHTTIME_LIGHTS/F142000').select(['avg_v
 var nl_2013 = ee.Image ('NOAA/DMSP-OLS/NIGHTTIME_LIGHTS/F182013').select(['avg_vis'], ['nightlight'])
 print ('nightlight 2000 processed', nl_2000)
 
-var nighttimeLightsVis = {min 3, max 60}
+var nighttimeLightsVis = {'max': 100, 
+'palette': [
+  'black',
+  'red',
+  'blue',
+  'white'
+  ],
+  'min': 3,}
 
-Map.addLayer(nl_2000, nighttimeLightsVis 'Nighttime Lights 2000');
+Map.addLayer(nl_2000, nighttimeLightsVis, 'Nighttime Lights 2000');
 Map.addLayer(nl_2013, nighttimeLightsVis, 'Nighttime Lights 2013');
 
-
+users/murrnick/mb5370/worldgrid_5deg; // 5 degree grid
 
