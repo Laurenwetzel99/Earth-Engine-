@@ -40,7 +40,7 @@ var nighttimeLightsVis = {'max': 100,
   'black',
   'red',
   'blue',
-  'white'
+ 'white'
   ],
   'min': 3,}
 
@@ -56,6 +56,12 @@ Map.addLayer(grid, {color:'white'}, '5 Degree Grid')
 var coast = ee.FeatureCollection('projects/UQ_intertidal/dataMasks/naturalEarthCoastline_v1')
 Map.addLayer(coast, {color:'yellow'}, 'coast') //coastline dataset
 var coastGrids  = grid.filter(ee.Filter.bounds(coast));
-print('Number of coastal grid cells:', coastGrids.size());
+//print('Number of coastal grid cells:', coastGrids.size());
 Map.addLayer(coastGrids, {color:'black'}, 'Coastal Grid Cells');
+
+//how much pop and night lights have changed 
+var pop_change = population_2015
+  .subtract(population_2000)
+  .clip(coastGrids) // remember this should be your grid
+Map.addLayer (pop_change, {palette:  ['red', 'black', 'lime'], min: -500, max: 500}, 'pop_change', true, 0.9)
 
