@@ -88,7 +88,7 @@ Export.table.toAsset({
 
 Export.table.toAsset({
   collection: nl_changePerEcoregion, //
-  description: 'export_nl_to',
+  description: 'export_nl_toAsset',
   assetId:'nl_changePerEcoregion'
 });
 
