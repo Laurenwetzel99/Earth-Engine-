@@ -77,26 +77,3 @@ var nl_changePerEcoregion = nl_change.reduceRegions({
 });
 print (nl_changePerEcoregion.first()) // look at properties of the first one
 
-// Export the result
-// Approx 10-20 minute export for scale = 1000.
-// Export the result to asset
-Export.table.toAsset({
-  collection: pop_change, 
-  description: 'export_pop_toAsset',
-  assetId:'pop_changePerEcoregion'
-});
-
-Export.table.toAsset({
-  collection: nl_changePerEcoregion, //
-  description: 'export_nl_toAsset',
-  assetId:'nl_changePerEcoregion'
-});
-
-
-// Visualise your data
-var pop_result = ee.FeatureCollection('pop_changePerEcoregion')
-Map.addLayer(pop_result)
-print (pop_result)
-
-
-//print (pop_result.sort())
