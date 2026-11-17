@@ -21,6 +21,10 @@ var visParams = {
   max: 0,
   palette: ['440154', '414487', '2a788e', '22a884', '7ad151', 'fde725']};
 Map.addLayer(oceanDepths, visParams, 'Ocean Bathymetry');
+//Part 3: Add a vector: Marine protected areas 
+var protected_areas = ee.FeatureCollection("WCMC/WDPA/current/polygons")
+Map.addLayer(protected_areas)
+Map.addLayer(protected_areas, {color: 'black'}, 'Protected Areas')
 
 
 
