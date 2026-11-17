@@ -5,17 +5,15 @@
 var etopo = ee.Image('NOAA/NGDC/ETOPO1').select('bedrock');
 //set to satellite 
 Map.setOptions('SATELLITE')
-// Define the ocean condition using .lt() and .gt()
-// Example: Keep ocean depths between -7000m and 0m (masking out land >= 0m)
+//Keep ocean depths between -7000m and 0m (masking out land >= 0m) using .lt() and .gt()
 var oceanMask = etopo.lt(0).and(etopo.gt(-7000));
 //Apply .selfMask() to make all 0s (land and depths below -7000m) transparent
 var maskedOceanBinary = oceanMask.selfMask();
 // Add the binary ocean layer to the map (land is completely transparent)
 Map.addLayer(maskedOceanBinary, {palette: ['blue']}, 'Ocean Only (Binary)');
-// Apply the self-masked boolean image back onto the original elevation data
+// Apply the self-masked image back onto the original elevation data
 var oceanDepths = etopo.updateMask(oceanMask.selfMask());
-
-// Visualize with a depth color ramp (land remains transparent)
+// Visualize with a depth color 
 var visParams = {
   min: -7000,
   max: 0,
