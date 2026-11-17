@@ -93,5 +93,10 @@ Export.table.toAsset({
 });
 
 
+// Visualise your data
+var pop_result = ee.FeatureCollection('pop_changePerEcoregion')
+Map.addLayer(pop_result)
+print (pop_result)
 
 
+//print (pop_result.sort())
