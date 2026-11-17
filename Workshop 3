@@ -55,7 +55,7 @@ Map.addLayer(grid, {color:'white'}, '5 Degree Grid')
 // Import a coastline
 var coast = ee.FeatureCollection('projects/UQ_intertidal/dataMasks/naturalEarthCoastline_v1')
 Map.addLayer(coast, {color:'yellow'}, 'coast') //coastline dataset
-var coastGrids  =
+var coastGrids  = ee.Feature 
 
 
 
