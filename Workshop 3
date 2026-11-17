@@ -53,9 +53,9 @@ Map.addLayer(nl_2013, nighttimeLightsVis, 'Nighttime Lights 2013');
 var grid = ee.FeatureCollection('users/murrnick/mb5370/worldgrid_5deg'); // 5 degree grid
 Map.addLayer(grid, {color:'white'}, '5 Degree Grid')
 // Import a coastline
-var coast = ee.FeatureCollecction('projects/UQ_intertidal/dataMasks/naturalEarthCoastline_v1')
-Map.addLayers(coasts, {color:'yellow'}, 'coast') //coastline dataset
-
+var coast = ee.FeatureCollection('projects/UQ_intertidal/dataMasks/naturalEarthCoastline_v1')
+Map.addLayer(coast, {color:'yellow'}, 'coast') //coastline dataset
+var coastGrids  =
 
 
 
