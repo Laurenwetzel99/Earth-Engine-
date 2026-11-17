@@ -1,7 +1,10 @@
 //Lauren Wetzel Assessment 
 //Part 1: Import data 
-ee.Image("NOAA/NGDC/ETOPO1")
-
+//Load data 
+var dataset = ee.Image("NOAA/NGDC/ETOPO1")
+print (dataset) 
+var elevation = dataset.select('bedrock');
+print (elevation)
 
 
 
