@@ -8,20 +8,20 @@ var population_2000 = ee.Image('CIESIN/GPWv411/GPW_Population_Count/gpw_v4_popul
 var population_2015 = ee.Image('CIESIN/GPWv411/GPW_Population_Count/gpw_v4_population_count_rev11_2015_30_sec')
 print (population_2000)
 
-var population_vis = {
-  'max': 1000.0,
-  'palette': [
-    'ffffe7',
-    '86a192',
-    '509791',
-    '307296',
-    '2c4484',
-    '000066'
-  ],
-  'min': 0.0
-};
-Map.addLayer(population_2000, population_vis, 'population_count_2000');
-Map.addLayer(population_2015, population_vis, 'population_count_2015');
+//var population_vis = {
+//  'max': 1000.0,
+//  'palette': [
+//    'ffffe7',
+  //  '86a192',
+  //  '509791',
+//    '307296',
+//    '2c4484',
+//    '000066'
+//  ],
+//  'min': 0.0
+//};
+//Map.addLayer(population_2000, population_vis, 'population_count_2000');
+//Map.addLayer(population_2015, population_vis, 'population_count_2015');
 ///add lights 
 var nl = ee.ImageCollection("NOAA/DMSP-OLS/NIGHTTIME_LIGHTS")
 print (nl)
@@ -55,7 +55,7 @@ Map.addLayer(grid, {color:'white'}, '5 Degree Grid')
 // Import a coastline
 var coast = ee.FeatureCollection('projects/UQ_intertidal/dataMasks/naturalEarthCoastline_v1')
 Map.addLayer(coast, {color:'yellow'}, 'coast') //coastline dataset
-var coastGrids  = ee.Feature 
-
-
+var coastGrids  = grid.filter(ee.Filter.bounds(coast));
+print('Number of coastal grid cells:', coastGrids.size());
+Map.addLayer(coastGrids, {color:'black'}, 'Coastal Grid Cells');
 
