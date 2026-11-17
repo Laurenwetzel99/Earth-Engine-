@@ -22,10 +22,43 @@ var visParams = {
   palette: ['440154', '414487', '2a788e', '22a884', '7ad151', 'fde725']};
 Map.addLayer(oceanDepths, visParams, 'Ocean Bathymetry');
 //Part 3: Add a vector: Marine protected areas 
-var protected_areas = ee.FeatureCollection("WCMC/WDPA/current/polygons")
-Map.addLayer(protected_areas)
-Map.addLayer(protected_areas, {color: 'black'}, 'Protected Areas')
+//var protected_areas = ee.FeatureCollection("WCMC/WDPA/current/polygons")
+//Map.addLayer(protected_areas)
+//Map.addLayer(protected_areas, {color: 'white'}, 'Protected Areas')
 
+//// see if this works 
+// Part 3: Marine Protected Areas
 
+// Load protected areas
+var protected_areas = ee.FeatureCollection(
+  'WCMC/WDPA/current/polygons'
+);
 
+// Select marine and coastal protected areas
+var marine_protected_areas = protected_areas.filter(
+  ee.Filter.or(
+    ee.Filter.eq('REALM', 'Marine'),
+    ee.Filter.eq('REALM', 'Coastal')
+  )
+);
 
+// Convert protected area polygons into a raster layer
+var marine_raster = ee.Image().byte().paint(
+  marine_protected_areas,
+  1
+);
+
+// Apply ocean mask to remove all land pixels
+var marine_ocean_only = marine_raster.updateMask(oceanMask);
+
+// Display marine protected areas
+Map.addLayer(
+  marine_ocean_only,
+  {palette: ['red']},
+  'Marine Protected Areas Only'
+);
+
+// Print number of selected protected areas
+print('Marine and coastal protected areas:',
+  marine_protected_areas.size()
+);
