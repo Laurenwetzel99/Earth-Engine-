@@ -1,1 +1,33 @@
+/**** Start of imports. If edited, may not auto-convert in the playground. ****/
+var lizard = 
+    /* color: #0cd6d6 */
+    /* shown: false */
+    /* locked: true */
+    ee.Feature(
+        ee.Geometry.MultiPoint(
+            [[145.4448714490091, -14.667755603517051],
+             [-172.2219617967877, -13.733524906591134]]),
+        {
+          "station": "LizardIsland",
+          "system:index": "0"
+        }),
+    samoa = /* color: #98ff00 */ee.Feature(
+        ee.Geometry.Point([-172.22067433646055, -13.73540087756379]),
+        {
+          "Station": "Samoa ",
+          "system:index": "0"
+        });
+/***** End of imports. If edited, may not auto-convert in the playground. *****/
 //Workshop 4 
+//
+//
+//load data 
+var reefs = ee.Image("ACA/reef_habitat/v2_0")
+print (reefs)
+//use depth 0-10 
+// Global Variables
+var distance = 800 // metres we are allowed to snorkel from the station
+
+Map.setOptions('SATELLITE')
+Map.setCenter(145.44647541,-14.66767257,17) // zoom
+
