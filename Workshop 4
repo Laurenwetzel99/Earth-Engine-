@@ -1,7 +1,6 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
 var lizard = 
     /* color: #0cd6d6 */
-    /* shown: false */
     /* locked: true */
     ee.Feature(
         ee.Geometry.MultiPoint(
@@ -11,10 +10,49 @@ var lizard =
           "station": "LizardIsland",
           "system:index": "0"
         }),
-    samoa = /* color: #98ff00 */ee.Feature(
+    samoa = 
+    /* color: #98ff00 */
+    /* locked: true */
+    ee.Feature(
         ee.Geometry.Point([-172.22067433646055, -13.73540087756379]),
         {
           "Station": "Samoa ",
+          "system:index": "0"
+        }),
+    aruba = 
+    /* color: #e21def */
+    /* locked: true */
+    ee.Feature(
+        ee.Geometry.Point([-70.04994841311559, 12.601485861299652]),
+        {
+          "station": "Aruba",
+          "system:index": "0"
+        }),
+    Guadeloupe = 
+    /* color: #fff829 */
+    /* locked: true */
+    ee.Feature(
+        ee.Geometry.Point([-61.53234464768918, 16.416671028735713]),
+        {
+          "station": "Guadeloupe ",
+          "system:index": "0"
+        }),
+    NC = 
+    /* color: #ff4710 */
+    /* locked: true */
+    ee.Feature(
+        ee.Geometry.Point([166.47803261089928, -22.27571007495375]),
+        {
+          "station": "new caledonia ",
+          "system:index": "0"
+        }),
+    maldives = 
+    /* color: #bf04c2 */
+    /* locked: true */
+    ee.Feature(
+        ee.Geometry.Point([73.07480936607686, 6.623514158477075]),
+        {
+          "station": "maldives ",
           "system:index": "0"
         });
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
@@ -30,4 +68,26 @@ var distance = 800 // metres we are allowed to snorkel from the station
 
 Map.setOptions('SATELLITE')
 Map.setCenter(145.44647541,-14.66767257,17) // zoom
+
+var field_stations = ee.FeatureCollection([lizard, samoa, aruba, Guadeloupe, NC, maldives])
+print (field_stations)
+
+Map.addLayer(reefs)
+var benthicHabitat = reefs.select('benthic').selfMask();
+
+// 3. Create a binary image: 1 = Coral/Algae (pixel value 15), 0 = everything else
+var coralAlgaeBinary = benthicHabitat.eq(15);
+
+// 3. Mask all 0 values
+var coralAlgaeMasked = coralAlgaeBinary.selfMask();
+
+// 4. Display the masked layer on the map
+Map.addLayer(coralAlgaeMasked, {palette: ['ff6161']}, 'Coral/Algae Only');
+
+// Make a buffer
+// Your code here (hint: buffer will only work on one feature - use // .first() to select only the first feature in your image collection to // try out a buffer:
+var buffered = ee.Feature(field_stations.first()) // buffers only one feature.
+
+
+
 
