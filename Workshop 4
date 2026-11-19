@@ -1,6 +1,7 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
 var lizard = 
     /* color: #0cd6d6 */
+    /* shown: false */
     /* locked: true */
     ee.Feature(
         ee.Geometry.MultiPoint(
@@ -58,7 +59,6 @@ var lizard =
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 //Workshop 4 
 //
-//
 //load data 
 var reefs = ee.Image("ACA/reef_habitat/v2_0")
 print (reefs)
@@ -88,6 +88,39 @@ Map.addLayer(coralAlgaeMasked, {palette: ['ff6161']}, 'Coral/Algae Only');
 // Your code here (hint: buffer will only work on one feature - use // .first() to select only the first feature in your image collection to // try out a buffer:
 var buffered = ee.Feature(field_stations.first()) // buffers only one feature.
 
+//write a function that applies a buffer
+// To run as a .map - looping over all stations - we will need to make a function
+var bufferer = function (feature) {
+  var buffered = feature.buffer(800)
+  return buffered;
+}
+// Apply the function to every feature in your FeatureCollection using .map()
+var bufferedStations = field_stations.map(bufferer);
+// 1. Print the FeatureCollection metadata to the Console tab
+print('Buffered Stations:', bufferedStations);
 
+// 2. Display the buffered polygons on the interactive Map
+Map.addLayer(bufferedStations, {color: 'blue'}, 'Buffered Stations (800m)');
+Map.centerObject(bufferedStations, 12);
+//
+// Compute area of coral/algae within each buffered station
+var coral_area = coralAlgaeBinary // <-- Updated to match your variable name on line 20
+  .multiply(ee.Image.pixelArea())
+  .reduceRegions({
+    reducer: ee.Reducer.sum(),
+    collection: bufferedStations,
+    scale: 5
+  });
+  
+// Inspect the resulting FeatureCollection in the Console
+print('Coral area per station (sq metres):', coral_area);
 
+// Add the resulting FeatureCollection to the Map
+Map.addLayer(coral_area, {color: 'coral'}, 'Buffered Stations with Coral Area');
 
+// Sort to find the stations with the highest and lowest coral area
+var sorted_highest = coral_area.sort('sum', false); // false = descending (highest first)
+var sorted_lowest = coral_area.sort('sum', true);   // true = ascending (lowest first)
+
+print('Station with highest coral area:', sorted_highest.first());
+print('Station with lowest coral area:', sorted_lowest.first());
