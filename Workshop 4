@@ -124,3 +124,11 @@ var sorted_lowest = coral_area.sort('sum', true);   // true = ascending (lowest 
 
 print('Station with highest coral area:', sorted_highest.first());
 print('Station with lowest coral area:', sorted_lowest.first());
+print('All stations ranked by coral area (highest to lowest):',
+  coral_area.sort('sum', false));
+
+var stationTable = coral_area.sort('sum', false);
+
+print('Station properties:', stationTable.aggregate_array('station'));
+print('Capitalized station properties:', stationTable.aggregate_array('Station'));
+print('Coral area (m²):', stationTable.aggregate_array('sum'));
