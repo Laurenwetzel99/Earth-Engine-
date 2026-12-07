@@ -1,0 +1,81 @@
+
+// Lauren Wetzel Assessment
+// Mapping the World's Deep Ocean Ecosystems
+
+// PART 1: Import bathymetry data
+var etopo = ee.Image('NOAA/NGDC/ETOPO1').select('bedrock');
+
+// Set map to satellite
+Map.setOptions('SATELLITE');
+
+// Create an ocean mask (exclude land)
+var oceanMask = etopo.lt(0);
+
+// PART 2: Map the four deep-ocean ecosystem types
+
+// 1. Hadal trenches and troughs (>6000 m)
+var hadal = etopo.lt(-6000).and(oceanMask).selfMask();
+
+// 2. Abyssal plains (3000–6000 m)
+var abyssal = etopo.gt(-6000)
+  .and(etopo.lt(-3000))
+  .and(oceanMask)
+  .selfMask();
+
+// 3. Continental and island slopes (250–3000 m)
+var continentalSlopes = etopo.gt(-3000)
+  .and(etopo.lt(-250))
+  .and(oceanMask)
+  .selfMask();
+
+// 4. Submarine canyons (deeper than 200 m, slopes >6 degrees)
+
+// Calculate slope from bathymetry
+var bathymetrySlope = ee.Terrain.slope(etopo);
+
+// Identify areas deeper than 200 m with slopes greater than 6 degrees
+var submarineCanyons = etopo.lt(-200)
+  .and(bathymetrySlope.gt(6))
+  .and(oceanMask)
+  .selfMask();
+
+// PART 3: Visualise bathymetry
+
+var oceanDepths = etopo.updateMask(oceanMask);
+
+var visParams = {
+  min: -7000,
+  max: 0,
+  palette: ['440154', '414487', '2a788e', '22a884', '7ad151', 'fde725']
+};
+
+Map.addLayer(oceanDepths, visParams, 'Ocean Bathymetry');
+
+// PART 4: Visualise the four ecosystem types
+
+Map.addLayer(hadal, {palette: ['440154']}, 'Hadal Trenches and Troughs');
+Map.addLayer(abyssal, {palette: ['31688e']}, 'Abyssal Plains');
+Map.addLayer(continentalSlopes, {palette: ['35b779']}, 'Continental and Island Slopes');
+Map.addLayer(submarineCanyons, {palette: ['fde725']}, 'Submarine Canyons');
+
+// PART 5: Add marine protected areas
+
+// Load protected areas
+var protected_areas = ee.FeatureCollection(
+  "WCMC/WDPA/current/polygons"
+);
+
+// Filter protected areas to marine only
+var marine_protected_areas = protected_areas.filter(
+  ee.Filter.eq('REALM', 'Marine')
+);
+
+// Print number of marine protected areas
+print('Number of marine protected areas:', marine_protected_areas.size());
+
+// Add marine protected areas to map
+Map.addLayer(
+  marine_protected_areas,
+  {color: 'red'},
+  'Marine Protected Areas'
+);
